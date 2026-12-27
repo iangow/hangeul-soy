@@ -67,3 +67,25 @@ export function sessionOrder(trials) {
   }
   return order;
 }
+
+// Invitations carry a fresh AES-GCM key in the URL fragment. Only the
+// short public identifier is sent when requesting the sealed packet.
+export async function openInvitation(id, fragment, request=fetch) {
+  if (!/^[0-9a-f]{16}$/.test(id) || !/^[A-Za-z0-9_-]{43}$/.test(fragment)) {
+    throw Error('Incomplete invitation');
+  }
+  const raw=atob(fragment.replaceAll('-','+').replaceAll('_','/')+'=');
+  const key=await crypto.subtle.importKey('raw',Uint8Array.from(raw,c=>c.charCodeAt(0)),
+    'AES-GCM',false,['decrypt']);
+  const response=await request('./invitations/'+id+'.bin',{
+    cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'
+  });
+  if (!response.ok) throw Error('Invitation unavailable');
+  const bytes=new Uint8Array(await response.arrayBuffer());
+  if (bytes.length<61 || bytes.length>3200000) throw Error('Invalid invitation');
+  const clear=new Uint8Array(await crypto.subtle.decrypt({
+    name:'AES-GCM',iv:bytes.subarray(0,12),additionalData:new TextEncoder().encode(id)
+  },key,bytes.subarray(12)));
+  const setId=Array.from(clear.subarray(0,32),v=>v.toString(16).padStart(2,'0')).join('');
+  return {setId,pack:clear.subarray(32)};
+}
