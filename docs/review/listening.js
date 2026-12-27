@@ -141,7 +141,7 @@ export function koreanSpeech(select, test, info, onChange, tr, preferred) {
     if (voices.some(v => v.voiceURI === preferred)) select.value = preferred;
     select.disabled = test.disabled = !voices.length;
     if (!voices.length) select.add(new Option(tr('한국어 음성 없음', 'No Korean voice found'),''));
-    info.textContent = voices.length ? '' : tr('기기에 한국어 음성을 설치하고 새로고침해 주세요. 음절 비교와 녹음은 음성 설치 없이도 가능합니다.', 'Install a Korean voice and reload. Compare and Record work without one.');
+    info.textContent = voices.length ? '' : tr('기기에 한국어 음성을 설치하고 새로고침해 주세요. 녹음은 음성 설치 없이도 가능합니다.', 'Install a Korean voice and reload. Record works without one.');
     if (before !== select.value) {
       stop();
       onChange();

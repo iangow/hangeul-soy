@@ -1,6 +1,6 @@
 import {selectPool} from '../game.js';
 import {koreanSpeech, listeningDeck, listeningQuestion, contrastHint} from './listening.js';
-import {newStudy, syllables, openClips, transact, makeExport, ratingsFor, sameVoice, saveRating} from './data.js';
+import {newStudy, syllables, openClips, transact, makeExport} from './data.js';
 import {capture, supported} from './recorder.js';
 
 const $ = s => document.querySelector(s);
@@ -19,14 +19,13 @@ const tr = (ko,en) => language === 'ko' ? ko : en;
 const translations = $$('[data-en]').map(el => [el,el.textContent,el.dataset.en]);
 const speaker = '<svg class="icon" aria-hidden="true"><use href="#speaker"/></svg>';
 const clips = new Map();
-let tab = location.hash === '#listen' ? 'hear' : 'pairs';
+let tab = location.hash === '#practice' ? 'practice' : 'record';
 let stage = 3, previous, busy = false, stopRecording, take, clipUrl;
-let voiceUsed, voiceSelection, plays, pending = false;
+let voiceSelection, pending = false;
 const deck = listeningDeck(selectPool('common').filter(s => syllables.includes(s.glyph)));
-const list = () => ({pairs:study.pairs,hear:study.trials,record:syllables})[tab];
-const position = () => study.positions[tab];
-const complete = i => tab === 'pairs' ? study.judgments[study.pairs[i]] :
-  tab === 'hear' ? ratingsFor(study,i).find(r => sameVoice(r.voice,speech.current())) : clips.has(syllables[i]);
+const list = () => syllables;
+const position = () => study.positions.record;
+const complete = i => clips.has(syllables[i]);
 const speech = koreanSpeech($('#voice'),$('#test-voice'),$('#voice-info'),voiceChanged,tr,preferredVoice);
 
 function persist() {
@@ -66,56 +65,13 @@ function glyphs(text) {
   row.lang='ko';
   [...text].forEach((g,i)=>element(row,'span',g,'glyph '+(i?'lilac':'yellow')));
 }
-function options(name,choices,selected,cls='',prompt) {
-  if (prompt) element(task,'div',prompt,'legend').id=name+'-prompt';
-  const row=element(task,'div','','options '+cls);
-  row.setAttribute('role','radiogroup');
-  row.setAttribute('aria-labelledby',prompt ? name+'-prompt' : 'question');
-  for (const [value,text] of choices) {
-    const label=element(row,'label',text);
-    const input=element(label,'input');
-    input.type='radio';
-    input.name=name;
-    input.value=value;
-    input.checked=value===selected;
-  }
-}
-function note(value,compact=false) {
-  const parent=compact ? element(task,'details','','trial-note') : task;
-  const title=tr('의견이나 수정 제안 (선택)','Notes or corrections (optional)');
-  if (compact) {
-    parent.open=!!value;
-    element(parent,'summary',title);
-  }
-  const field=element(parent,'label','','field');
-  if (!compact) element(field,'span',title);
-  const el=element(field,'textarea');
-  el.setAttribute('aria-label',title);
-  el.rows=2;
-  el.maxLength=700;
-  el.value=value || '';
-  el.id='note';
-}
-function radio(name) {
-  return task.querySelector('input[name="'+name+'"]:checked')?.value;
-}
 function updateVoice() {
   for (const el of $$('.sound, [data-answer]')) el.disabled=$('#voice').disabled;
-  if (tab==='hear') {
-    $('#save').disabled=!voiceUsed;
-    for (const el of $$('#task input')) el.disabled=!voiceUsed;
-    // An OS voice can disappear from the list while a response is in progress.
-    if (voiceUsed && !sameVoice(voiceUsed,speech.current()) && $('#play')) {
-      $('#play').disabled=true;
-      msg.textContent=tr('현재 응답을 저장할 음성 · ','This response will be saved for ')+voiceUsed.name;
-    }
-  }
 }
 function voiceChanged() {
   voiceSelection=$('#voice').value;
   $('#online-warning').hidden=speech.current()?.local!==false;
-  if (tab==='hear' && !pending && task.childElementCount) render();
-  else updateVoice();
+  updateVoice();
 }
 function discardOK() {
   return !busy && (!pending || confirm(tr('저장하지 않은 내용을 버릴까요?', 'Discard the unsaved changes on this item?')));
@@ -135,7 +91,7 @@ function render() {
   $('#save').disabled=false;
   const practice = tab==='practice';
   for (const b of $$('[data-tab]')) b.setAttribute('aria-pressed',String(b.dataset.tab===tab));
-  $('#voice-tools').hidden=tab!=='hear' && !practice;
+  $('#voice-tools').hidden=!practice;
   $('#track').hidden=$('#actions').hidden=practice;
   if (practice) {
     drawPractice();
@@ -143,61 +99,17 @@ function render() {
   }
   const items=list(), index=position(), done=items.filter((_,i)=>complete(i)).length;
   const count=done+' / '+items.length;
-  $('#count').textContent=tab==='hear' ? tr('이 음성 · '+count+' 저장됨',count+' for this voice') : count+tr(' 저장됨',' saved');
+  $('#count').textContent=count+tr(' 저장됨',' saved');
   $('progress').max=items.length;
   $('progress').value=done;
   $('progress').setAttribute('aria-label',$('#count').textContent);
   $('#jump').replaceChildren(...items.map((item,i)=>new Option(
-    (i+1)+(tab==='hear'?'':' · '+item)+(complete(i)?' ✓':''),i)));
+    (i+1)+' · '+item+(complete(i)?' ✓':''),i)));
   $('#jump').value=index;
   $('#prev').disabled=index===0;
   $('#skip').disabled=items.length<2;
   $('#save strong').textContent=tr('저장 후 다음','Save & next');
-  if (tab==='pairs') {
-    const pair=items[index], saved=study.judgments[pair];
-    element(task,'h2',tr('두 음절의 발음이 다른가요?', 'Do these syllables sound different?')).id='question';
-    element(task,'p',tr('평소 말투로 한 음절씩 따로 읽어 보세요.', 'Say each one in isolation in your usual accent.'));
-    glyphs(pair);
-    options('verdict',[
-      ['distinct',tr('다르게 들림','Different')],['same',tr('같게 들림','Same')],
-      ['depends',tr('경우에 따라 다름','It depends')],['awkward',tr('어색한 음절','Awkward syllable')],
-      ['unsure',tr('잘 모르겠음','Unsure')]
-    ],saved?.value);
-    note(saved?.note);
-  } else if (tab==='hear') drawTrial(items[index],complete(index));
-  else drawRecording(items[index]);
-  updateVoice();
-}
-
-function drawTrial(trial,saved) {
-  voiceUsed=saved?.voice;
-  plays=saved?.plays || 0;
-  element(task,'h2',tr('어떤 음절로 들리나요?', 'Which syllable do you hear?')).id='question';
-  const play=button(task,tr('소리 듣기','Play sound'),()=>{
-    speech.speak(trial.target,play,msg,voice=>{
-      voiceUsed=voice;
-      plays++;
-      updateVoice();
-      play.lastChild.textContent=tr('다시 듣기','Replay');
-    });
-  },'outlined sound',true);
-  play.id='play';
-  options('heard',[
-    ...[...trial.options].map(g=>[g,g]),['other',tr('다른 소리','Something else')],['unclear',tr('구별하기 어려움','Can’t tell')]
-  ],saved?.heard,'answers');
-  options('pronunciation',[
-    ['good',tr('좋음','Good')],['slightly_off',tr('조금 어색함','Slightly off')],
-    ['poor',tr('부적절함','Poor')],['unsure',tr('판단하기 어려움','Unsure')]
-  ],saved?.pronunciation,'rating',tr('학습자가 따라 하기 좋은 발음인가요?', 'How good is the pronunciation for practice?'));
-  options('voiceSound',[
-    ['natural',tr('사람 목소리 같음','Human-like')],['slightly_synthetic',tr('약간 인공적임','Slightly synthetic')],
-    ['clearly_synthetic',tr('확실히 합성음 같음','Clearly synthetic')],['unsure',tr('판단하기 어려움','Unsure')]
-  ],saved?.voiceSound,'rating',tr('목소리 자체는 어떻게 들리나요? (선택)', 'How does the voice itself sound? (optional)'));
-  if (saved?.quality) {
-    const labels={natural:tr('자연스러움','Natural'),odd:tr('어색함','Unnatural'),unclear:tr('불분명함','Unclear')};
-    element(task,'small',tr('이전 평가 · ','Original rating · ')+labels[saved.quality]);
-  }
-  note(saved?.note,true);
+  drawRecording(items[index]);
 }
 
 function recordingLock(value) {
@@ -339,7 +251,7 @@ function nextOpen() {
   render();
   task.replaceChildren();
   $('#actions').hidden=true;
-  $('#voice-tools').hidden=tab!=='hear';
+  $('#voice-tools').hidden=true;
   const box=element(task,'div','','done');
   element(box,'h2',tr('이 활동을 모두 마쳤습니다!', 'Activity complete!'));
   element(box,'p',tr('다른 활동을 선택하거나 결과를 내보내세요.', 'Try another activity or export your results.'));
@@ -348,35 +260,16 @@ function nextOpen() {
 $('#save').onclick=async()=>{
   if (busy) return;
   const i=position();
-  const time=new Date().toISOString();
-  const note=$('#note')?.value.trim();
-  if (tab==='pairs') {
-    const value=radio('verdict');
-    if (!value) { msg.textContent=tr('응답을 선택해 주세요.', 'Select an answer first.'); return; }
-    study.judgments[study.pairs[i]]={value,note,time};
-  } else if (tab==='hear') {
-    const heard=radio('heard'),pronunciation=radio('pronunciation');
-    if (!heard || !pronunciation || !voiceUsed) {
-      msg.textContent=tr('들리는 음절을 고르고 발음을 평가해 주세요.', 'Choose what you hear and rate the pronunciation.');
-      return;
-    }
-    saveRating(study,i,{heard,pronunciation,voiceSound:radio('voiceSound') || null,note,time,voice:voiceUsed,plays});
-  } else {
-    if (!take) return;
-    const glyph=syllables[i];
-    recordingLock(true);
-    try { if (db) await transact(db,s=>s.put(take,study.id+glyph)); }
-    catch { persistent=false; }
-    clips.set(glyph,take);
-    recordingLock(false);
-  }
+  if (!take) return;
+  const glyph=syllables[i];
+  recordingLock(true);
+  try { if (db) await transact(db,s=>s.put(take,study.id+glyph)); }
+  catch { persistent=false; }
+  clips.set(glyph,take);
+  recordingLock(false);
   nextOpen();
 };
 
-task.oninput=e=>{
-  if (e.target.matches('input,textarea')) pending=true;
-  if (e.target.matches('input[type=radio]')) msg.textContent='';
-};
 $('#jump').onchange=()=>{
   if (discardOK()) move(Number($('#jump').value));
   else $('#jump').value=position();
@@ -411,7 +304,7 @@ $('#erase').onclick=async()=>{
   if (db) await transact(db,s=>s.clear());
   clips.clear();
   study=newStudy();
-  tab='pairs';
+  tab='record';
   preferredVoice=null;
   speech.choose(null);
   persist();
@@ -421,8 +314,7 @@ $('#erase').onclick=async()=>{
 $('#export').onclick=()=>{
   speech.stop();
   $('#totals').replaceChildren();
-  for (const [name,n] of [[tr('비교','Pairs'),Object.keys(study.judgments).length],
-    [tr('듣기 평가','Ratings'),study.trials.reduce((n,_,i)=>n+ratingsFor(study,i).length,0)],[tr('녹음','Clips'),clips.size]]) {
+  for (const [name,n] of [[tr('녹음','Clips'),clips.size],[tr('남은 음절','Remaining'),syllables.length-clips.size]]) {
     const box=element($('#totals'),'div');
     element(box,'dt',name);
     element(box,'dd',n);

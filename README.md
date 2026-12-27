@@ -16,13 +16,25 @@ Keep GitHub Pages set to **Deploy from a branch → gh-pages → / (root)** for 
 
 ## Sound review pilot
 
-The public `review/` page opens in Korean with an English switch. The main quiz is unchanged. Compare asks a speaker to judge 43 candidate pairs in their own speech. Listen presents both members of each pair in separate trials, with the intended syllable hidden. A speaker can flag ambiguous prompts and suggest other pairs. Learner difficulty still needs testing with learners.
+[Listen](https://iangow.github.io/hangeul-soy/review/) opens a private review ZIP on the listener’s device. The page uses only the supplied PCM clips. It never substitutes a device voice or sends a file to a server. Each listener hears up to ten clips in a random order. With two sources, they hear the same five targets from both sources with the same competing choices. The intended answers and source labels stay with the organizer.
 
-Open [Listen](https://iangow.github.io/hangeul-soy/review/#listen) to start directly with audio. Listen and Try quiz need a Korean speech synthesis voice. Google is preferred when available, and a manual selection is remembered in this browser. Playing a voice marked online may send the prompted syllable to a speech provider. Compare and optional microphone recording work independently. A secure connection or localhost is needed for recording.
+Rate what you heard, how suitable the pronunciation is for practice, and how natural the voice sounds. An optional question asks how you pronounce the pair yourself. It is saved once per pair, independently of your identification of the audio. You can change that answer when the pair reappears. Unsure is an explicit response. Skipped pairs have no entry.
 
-Listen saves separate responses for each trial and voice. Choose the syllable you hear and rate its pronunciation for practice. Optionally rate how synthetic the voice sounds. For example, a syllable can be pronounced well in a clearly synthetic voice. The progress indicator covers the selected voice. Exports include all voices in `listening.csv`, with the original `quality` column for older responses and separate `pronunciation` and `voice_sound` columns for new ones.
+Choose **Export → Download ZIP** at any point. This includes responses, comments, play counts, foreground time from playback to save, and an optional session-length rating. The review ZIP contains no audio. Reopen the same input file in the same browser to resume. For a second participant use a separate browser profile or clear the review after exporting.
 
-Responses and saved takes stay in the same browser. Choose **Export → Download ZIP** to share even a partial review. Recordings are excluded by default. Keep shared files private and obtain separate permission before publishing anyone's voice. The archive contains a guide, CSV tables, JSON and any included clips. Use the latest export per review ID. ZIP creation uses a local copy of [fflate 0.8.4](docs/review/lib/fflate-LICENSE.txt).
+### Preparing a set
+
+Give each source its own private folder with one already prepared 48 kHz mono 16-bit PCM WAV per syllable, named by syllable. From the project root, run the following with Python 3.10+ and Node.js 22+.
+
+```sh
+python3 tools/prepare_review.py ../private-output source1=../takes-a source2=../takes-b
+```
+
+The organizer keeps `key.csv`. Join it with returned `listening.csv` on `set_id` and `clip_id`. The WAV hash identifies the exact take. The packager creates a new set ID each time, so preserve the matching key. For private, authorized review share **only** the generated `Listening-review.zip` with the Listen link or the self-contained `Listening-review.html`. Treat both as copies of the audio. Labels are hidden, but a familiar voice may be recognizable. Keep review data, audio and keys outside the repository. Obtain separate permission before publishing anyone’s voice.
+
+### Additional recordings
+
+[Record](https://iangow.github.io/hangeul-soy/review/studio.html#record) saves optional microphone recordings in this browser over HTTPS or localhost. Select a numbered item to retake it. Export includes recordings only by explicit selection. This tool can still export responses saved in the original review format. Its separate **Try quiz** demo uses the device’s Korean voice. That voice is never used for blind trials. ZIP support uses a local copy of [fflate](docs/review/lib/fflate-LICENSE.txt).
 
 Before retiring the pilot, give reviewers time to export. Removing `docs/review/` and its tests on `master` takes down the review page on the next deployment.
 
