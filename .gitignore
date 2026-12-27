@@ -1,7 +1,5 @@
-/node_modules/
-/dist/
-/dev_content/
-/index.html
+node_modules/
+.DS_Store
 .vscode/
-deldist.bat
+.idea/
 .env
