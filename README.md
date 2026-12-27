@@ -4,7 +4,19 @@ A browser-based quiz for reading Korean syllables. Start with the 2,350 common s
 
 The entire website lives in [docs](docs/). It uses HTML, CSS, native JavaScript modules, SVG illustrations and local fonts. No build, package installation, application server, database, API key or account is required to play. The browser generates questions, checks answers and calculates scores. Settings and cumulative statistics are stored in local storage when available. Clearing site data resets them. A reload ends the current round.
 
-## Publish on GitHub Pages
+## Update the live site
+
+[Play Hangeul.soy](https://iangow.github.io/hangeul-soy/)
+
+Push changes to `master` in `iangow/hangeul-soy`. The [Publish quiz workflow](.github/workflows/pages.yml) publishes the contents of `docs/` at the root of `gh-pages` and requests a GitHub Pages build. Edit the files in `docs/` on `master`. The workflow replaces the published files on the next update.
+
+Keep GitHub Pages set to **Deploy from a branch → gh-pages → / (root)** for this repository. The workflow uses GitHub’s built-in token. It requests the Pages build explicitly because pushes made with that token do not start Pages builds on their own.
+
+[GitHub Actions](https://github.com/iangow/hangeul-soy/actions) shows the publish job followed by the Pages build and deployment. To retry a deployment, run **Publish quiz** manually on `master`.
+
+## Publish a separate copy on GitHub Pages
+
+The workflow above runs only in `iangow/hangeul-soy`. To host your own copy, you can publish directly from `docs/`.
 
 1. Create a public repository on GitHub, or use a repository you control. Public repositories can use Pages on GitHub Free.
 2. Upload the extracted project to your publishing branch. Check that the file path in the repository is **docs/index.html**. Keep the rest of the folder together, including the fonts and licenses.
