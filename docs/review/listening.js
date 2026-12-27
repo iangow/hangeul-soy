@@ -82,11 +82,22 @@ export function listeningQuestion({pool, pairs}, stage, previous) {
   return { target, choices };
 }
 
+export function koreanVoices(available) {
+  const priority = v => /google/i.test(v.name) ? 0 : v.localService ? 1 : 2;
+  return available.filter(v => /^ko([-_]|$)/i.test(v.lang))
+    .sort((a,b) => priority(a) - priority(b));
+}
+
 // Speak one syllable per request. Ignore callbacks from a previous question.
-export function koreanSpeech(select, test, info, onChange, tr) {
+export function koreanSpeech(select, test, info, onChange, tr, preferred) {
   const synthesizer = window.speechSynthesis;
   let voices = [];
   let active;
+
+  function current() {
+    const v = voices[select.selectedIndex];
+    return v && {name:v.name, lang:v.lang, local:v.localService};
+  }
 
   function stop() {
     if (!active) return;
@@ -104,12 +115,15 @@ export function koreanSpeech(select, test, info, onChange, tr) {
       return;
     }
     const speech = new SpeechSynthesisUtterance(glyph);
+    // A second batch of voices can arrive after playback has begun.
+    preferred = select.value;
+    const source = current();
     speech.lang = voice.lang;
     speech.voice = voice;
     active = { speech, button };
     button.classList.add('speaking');
     speech.onstart = () => {
-      if (active?.speech === speech) started?.({name:voice.name,lang:voice.lang,local:voice.localService});
+      if (active?.speech === speech) started?.(source);
     };
     speech.onend = speech.onerror = event => {
       if (active?.speech !== speech) return;
@@ -121,22 +135,26 @@ export function koreanSpeech(select, test, info, onChange, tr) {
   }
 
   function refresh() {
-    const preferred = select.value;
-    voices = (synthesizer?.getVoices() || []).filter(v => /^ko([-_]|$)/i.test(v.lang))
-      .sort((a,b) => Number(b.localService) - Number(a.localService));
+    const before = select.value;
+    voices = koreanVoices(synthesizer?.getVoices() || []);
     select.replaceChildren(...voices.map(v => new Option(v.name + (v.localService ? '' : tr(' (온라인)',' (online)')), v.voiceURI)));
     if (voices.some(v => v.voiceURI === preferred)) select.value = preferred;
     select.disabled = test.disabled = !voices.length;
-    if (!voices.length) select.add(new Option(tr('한국어 음성 없음', 'No Korean voice found')));
+    if (!voices.length) select.add(new Option(tr('한국어 음성 없음', 'No Korean voice found'),''));
     info.textContent = voices.length ? '' : tr('기기에 한국어 음성을 설치하고 새로고침해 주세요. 음절 비교와 녹음은 음성 설치 없이도 가능합니다.', 'Install a Korean voice and reload. Compare and Record work without one.');
-    onChange();
+    if (before !== select.value) {
+      stop();
+      onChange();
+    }
   }
 
   test.onclick = () => speak('한', test, info);
-  select.addEventListener('change', () => {
+  function choose(value) {
     stop();
     info.textContent = '';
-  });
+    preferred = value;
+    refresh();
+  }
   synthesizer?.addEventListener('voiceschanged', refresh);
-  return { speak, stop, refresh };
+  return { speak, stop, refresh, current, choose };
 }

@@ -18,7 +18,9 @@ Keep GitHub Pages set to **Deploy from a branch → gh-pages → / (root)** for 
 
 The public `review/` page opens in Korean with an English switch. The main quiz is unchanged. Compare asks a speaker to judge 43 candidate pairs in their own speech. Listen presents both members of each pair in separate trials, with the intended syllable hidden. A speaker can flag ambiguous prompts and suggest other pairs. Learner difficulty still needs testing with learners.
 
-Listen and Try quiz need a Korean speech synthesis voice. Voices marked online may send the prompted syllable to a speech provider. Compare and optional microphone recording work independently. A secure connection or localhost is needed for recording.
+Open [Listen](https://iangow.github.io/hangeul-soy/review/#listen) to start directly with audio. Listen and Try quiz need a Korean speech synthesis voice. Google is preferred when available, and a manual selection is remembered in this browser. Playing a voice marked online may send the prompted syllable to a speech provider. Compare and optional microphone recording work independently. A secure connection or localhost is needed for recording.
+
+Listen saves separate responses for each trial and voice. Choose the syllable you hear and rate its pronunciation for practice. Optionally rate how synthetic the voice sounds. For example, a syllable can be pronounced well in a clearly synthetic voice. The progress indicator covers the selected voice. Exports include all voices in `listening.csv`, with the original `quality` column for older responses and separate `pronunciation` and `voice_sound` columns for new ones.
 
 Responses and saved takes stay in the same browser. Choose **Export → Download ZIP** to share even a partial review. Recordings are excluded by default. Keep shared files private and obtain separate permission before publishing anyone's voice. The archive contains a guide, CSV tables, JSON and any included clips. Use the latest export per review ID. ZIP creation uses a local copy of [fflate 0.8.4](docs/review/lib/fflate-LICENSE.txt).
 

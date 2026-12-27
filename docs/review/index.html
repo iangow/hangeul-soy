@@ -44,7 +44,7 @@
             <button id="test-voice" class="outlined"><svg class="icon"><use href="#speaker"/></svg><span data-en="Test">시험 재생</span></button>
           </div>
           <p id="voice-info" role="status"></p>
-          <small data-en="Online voices may send the prompted syllable to your device’s speech provider.">온라인 음성은 제시된 음절을 음성 서비스 제공업체에 전송할 수 있습니다.</small>
+          <small id="online-warning" hidden data-en="Playing this online voice may send the syllable to your speech provider.">온라인 음성으로 재생하면 해당 음절이 음성 서비스 제공업체에 전송될 수 있습니다.</small>
         </div>
         <div id="task"></div>
         <p id="message" role="status"></p>
@@ -77,7 +77,7 @@
       <p data-en="We’re checking which syllables work for Korean listening practice. This is a check of the materials, not a test of you. Even a few responses help.">한국어 듣기 연습에 적합한 음절을 찾고 있습니다. 참여자의 실력이 아니라 학습 자료를 검토하는 과정입니다. 몇 개만 해 주셔도 도움이 됩니다.</p>
       <ol>
         <li data-en="Compare the two syllables as you usually say them in isolation. Flag any awkward or ambiguous pair.">두 음절을 평소처럼 하나씩 발음해 보고 구별되는지 판단해 주세요. 어색하거나 애매하면 표시해 주세요.</li>
-        <li data-en="Listen to a computer voice and report what you actually hear. The intended answer is hidden. Use headphones if possible.">컴퓨터 음성을 듣고 실제로 들리는 음절을 골라 주세요. 의도한 답은 표시되지 않습니다. 가능하면 이어폰을 사용해 주세요.</li>
+        <li data-en="Choose the syllable you hear. The target stays hidden. Rate whether the pronunciation is a good example to imitate. A clearly synthetic voice can still have good pronunciation. Each voice has its own saved ratings.">실제로 들리는 음절을 골라 주세요. 정답은 표시되지 않습니다. 학습자가 따라 하기에 좋은 발음인지 평가해 주세요. 목소리가 기계적으로 들려도 발음은 좋을 수 있습니다. 평가는 음성별로 저장됩니다.</li>
         <li data-en="Recording is optional. In a quiet room, say the syllable once at a natural pace. Stop and listen back. Keep or discard each take.">녹음은 선택 사항입니다. 조용한 곳에서 음절을 자연스러운 속도로 한 번만 읽어 주세요. 중지 후 들어 보고 저장하거나 삭제할 수 있습니다.</li>
       </ol>
       <p data-en="Try quiz is a demo. It has no effect on your feedback. Use Save &amp; next before switching tasks. You can revisit a numbered item to change an answer.">퀴즈 체험은 검토 결과에 포함되지 않습니다. 다른 활동으로 이동하기 전에 저장해 주세요. 번호를 선택하면 응답을 수정할 수 있습니다.</p>
