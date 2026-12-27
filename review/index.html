@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcf9f1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Hangeul.soy · 한국어 소리 검토 · Sound review</title>
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="./review.css">
+  <script defer src="./lib/fflate.js"></script>
+  <script type="module" src="./review.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 8c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3.5 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="download-icon" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  </svg>
+  <header><div class="wrap topbar">
+    <a href="../" class="brand" aria-label="Hangeul.soy"><img src="../mark.svg" alt="">Hangeul<span>.soy</span></a>
+    <nav><button id="language">English</button>
+      <button id="export" class="outlined"><svg class="icon"><use href="#download-icon"/></svg><strong data-en="Export">내보내기</strong></button>
+    </nav>
+  </div></header>
+  <main class="wrap">
+    <div class="headline">
+      <div><h1 data-en="Sound review">한국어 소리 검토</h1>
+      <p data-en="Do as much as you like. Export your feedback when you’re ready.">원하는 만큼 참여한 후 내보내기로 결과를 공유해 주세요.</p></div>
+      <img src="../tiger.svg" alt="">
+    </div>
+    <div class="panel workspace">
+      <div class="tabs" role="group" aria-label="Activities">
+        <button data-tab="pairs"><b class="mint">1</b><span data-en="Compare">음절 비교</span></button>
+        <button data-tab="hear"><b class="yellow">2</b><span data-en="Listen">듣기 평가</span></button>
+        <button data-tab="record"><b class="lilac">3</b><span data-en="Record">녹음</span></button>
+        <button data-tab="practice"><svg class="icon"><use href="#speaker"/></svg><span data-en="Try quiz">퀴즈 체험</span></button>
+      </div>
+      <div id="activity">
+        <div id="track"><strong id="count"></strong><progress></progress><select id="jump" aria-label="항목 선택 / Go to item"></select></div>
+        <div id="voice-tools" hidden>
+          <div class="flex"><select id="voice" aria-label="한국어 음성 / Korean voice"></select>
+            <button id="test-voice" class="outlined"><svg class="icon"><use href="#speaker"/></svg><span data-en="Test">시험 재생</span></button>
+          </div>
+          <p id="voice-info" role="status"></p>
+          <small data-en="Online voices may send the prompted syllable to your device’s speech provider.">온라인 음성은 제시된 음절을 음성 서비스 제공업체에 전송할 수 있습니다.</small>
+        </div>
+        <div id="task"></div>
+        <p id="message" role="status"></p>
+        <div id="actions">
+          <button id="prev" data-en="Previous">이전</button>
+          <button id="skip" data-en="Skip">건너뛰기</button>
+          <button class="primary" id="save"><strong data-en="Save &amp; next">저장 후 다음</strong><svg class="icon"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <p id="storage" role="status"></p>
+    <button id="instructions" data-en="Instructions &amp; privacy">참여 방법 및 개인정보 안내</button>
+    <noscript>JavaScript is required.</noscript>
+  </main>
+  <dialog id="results">
+    <div class="dialog-header"><h2 data-en="Export feedback">결과 내보내기</h2><button data-close aria-label="닫기 / Close">✕</button></div>
+    <div class="scroll">
+      <dl id="totals"></dl>
+      <label class="field"><span data-en="Your accent or region (optional)">주로 사용하는 지역 말투 (선택)</span><input id="accent" maxlength="90"></label>
+      <label class="field"><span data-en="Other pairs to try or general comments (optional)">추천하는 다른 음절 쌍 또는 의견 (선택)</span><textarea id="general" maxlength="1500" rows="3"></textarea></label>
+      <label id="share-row" hidden><input type="checkbox" id="share"><span data-en="Include my voice recordings in the ZIP for private review.">검토용 ZIP 파일에 내 음성 녹음을 포함합니다.</span></label>
+      <p data-en="Download the ZIP and send it to the person who invited you. Nothing is submitted automatically. Sharing the ZIP does not authorize publication of your voice.">ZIP 파일을 내려받아 초대한 분께 직접 보내 주세요. 자동으로 전송되지 않으며, 녹음 공유는 음성 공개에 대한 동의가 아닙니다.</p>
+      <button class="primary" id="download"><svg class="icon"><use href="#download-icon"/></svg><strong data-en="Download ZIP">ZIP 내려받기</strong></button>
+      <p id="export-status" role="status"></p>
+    </div>
+  </dialog>
+  <dialog id="help">
+    <div class="dialog-header"><h2 data-en="How to review">참여 방법</h2><button data-close aria-label="닫기 / Close">✕</button></div>
+    <div class="scroll">
+      <p data-en="We’re checking which syllables work for Korean listening practice. This is a check of the materials, not a test of you. Even a few responses help.">한국어 듣기 연습에 적합한 음절을 찾고 있습니다. 참여자의 실력이 아니라 학습 자료를 검토하는 과정입니다. 몇 개만 해 주셔도 도움이 됩니다.</p>
+      <ol>
+        <li data-en="Compare the two syllables as you usually say them in isolation. Flag any awkward or ambiguous pair.">두 음절을 평소처럼 하나씩 발음해 보고 구별되는지 판단해 주세요. 어색하거나 애매하면 표시해 주세요.</li>
+        <li data-en="Listen to a computer voice and report what you actually hear. The intended answer is hidden. Use headphones if possible.">컴퓨터 음성을 듣고 실제로 들리는 음절을 골라 주세요. 의도한 답은 표시되지 않습니다. 가능하면 이어폰을 사용해 주세요.</li>
+        <li data-en="Recording is optional. In a quiet room, say the syllable once at a natural pace. Stop and listen back. Keep or discard each take.">녹음은 선택 사항입니다. 조용한 곳에서 음절을 자연스러운 속도로 한 번만 읽어 주세요. 중지 후 들어 보고 저장하거나 삭제할 수 있습니다.</li>
+      </ol>
+      <p data-en="Try quiz is a demo. It has no effect on your feedback. Use Save &amp; next before switching tasks. You can revisit a numbered item to change an answer.">퀴즈 체험은 검토 결과에 포함되지 않습니다. 다른 활동으로 이동하기 전에 저장해 주세요. 번호를 선택하면 응답을 수정할 수 있습니다.</p>
+      <p data-en="Answers and saved clips stay in this browser. Don’t enter your name. Export before clearing browser data or closing a private window. To share a recording publicly, agree on its use separately.">답과 저장한 녹음은 이 브라우저에만 저장됩니다. 이름은 입력하지 마세요. 브라우저 데이터를 삭제하거나 비공개 창을 닫기 전에 내보내세요. 녹음을 공개하려면 별도 동의가 필요합니다.</p>
+      <button class="danger" id="erase" data-en="Delete this review from this device">이 기기에서 검토 자료 삭제</button>
+    </div>
+  </dialog>
+</body>
+</html>
