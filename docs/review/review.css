@@ -1,0 +1,118 @@
+body { text-align: center; padding-bottom: 32px; }
+[lang=ko] body { word-break: keep-all; }
+.wrap { max-width: 826px; }
+.topbar { height: 72px; }
+nav button { width: auto; }
+nav .outlined { width: auto; padding-inline: 12px; }
+.headline { min-height: 149px; display: flex; align-items: center; justify-content: space-between; text-align: left; }
+.headline h1 { font-size: clamp(1.85rem,5vw,2.9rem); }
+.headline p { margin-top: 12px; color: #625d56; line-height: 1.55; }
+.headline img { width: 28%; max-width: 246px; align-self: end; margin: 16px 2% -1.25% 12px; z-index: 1; }
+.workspace { padding: 0; overflow: hidden; }
+.tabs { display: grid; grid-template-columns: repeat(4,1fr); background: #f5f1e8; border-bottom: var(--border); }
+.tabs button { padding: 13px 3px; min-height: 66px; font-size: 1.08rem; gap: 10px; }
+.tabs button + button { border-left: 1.5px solid #dbd5c9; }
+.tabs b { display: grid; place-items:center; width: 26px; height: 26px; border: 1.7px solid; border-radius: 9px; font-size: .96rem; }
+.tabs [aria-pressed=true] { background: white; box-shadow: inset 0 -5px var(--accent); }
+.tabs :focus-visible { outline-offset: -4px; }
+#activity { padding: 24px 36px 27px; }
+#track,.flex,#actions,.buttons,.pair,.clip-row { display: flex; align-items: center; justify-content: center; gap: 14px; }
+#track { font-size: .95rem; margin-bottom: 23px; }
+#track progress { flex:1; margin:0; height:12px; border-width: 1.5px; min-width: 20px; }
+select, textarea, input { background: #fffcf5; color: var(--ink); font: inherit; border: 1.5px solid #d6d0c6; border-radius: 11px; padding: 9px 12px; }
+select { max-width: 100%; cursor: pointer; min-height: 42px; }
+textarea { resize: vertical; }
+#task h2 { display: block; font-size: 1.42rem; line-height: 1.5; text-wrap: balance; }
+#task p { margin-top: 8px; line-height: 1.5; color: #635e56; }
+.pair { margin: 22px 0; gap: 24px; }
+.glyph { font-size: 4.3rem; width: 121px; line-height: 112px; padding-bottom: 9px; display: grid; place-items: center; border: var(--border); border-radius: 22px; box-shadow: 2px 3px var(--ink); }
+.glyph:first-child { transform: rotate(-3deg); }
+.glyph:nth-child(2) { transform: rotate(3deg); }
+.options { margin: 16px auto; display:flex; flex-wrap:wrap; justify-content:center; gap: 10px; }
+.options label { font-weight: 550; border: 1.5px solid #d6d0c6; border-radius: 12px; padding: 12px 15px; position:relative; cursor: pointer; }
+.options label:has(:checked), .practice [aria-pressed=true] { background: #fff0bf; border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.answers label { font-size: 1.03rem; min-width: 95px; display:grid; place-items:center; }
+.answers label:nth-child(-n+2) { font-size: 2rem; font-weight: 700; padding: 6px 28px 10px; }
+.field { text-align: left; display: grid; gap: 6px; margin: 16px 0; }
+.field span,.legend { font-weight: 600; font-size: .96rem; }
+.field textarea,.field input { min-width: 0; width: 100%; }
+#actions { border-top: 1px solid var(--line); padding-top: 19px; margin-top: 18px; gap: 24px; }
+#actions .primary { margin-left: auto; }
+.primary { max-width: 227px; min-height: 50px; font-size: 1.06rem; }
+button:disabled { opacity: .55; box-shadow: none; }
+#storage { font-size: .92rem; color: #655d52; margin: 22px auto 2px; }
+#instructions,.danger { text-decoration: underline; text-underline-offset: 3px; font-size: .95rem; }
+.danger,#message,#voice-info { color: #a13622; }
+#message:not(:empty),#voice-info:not(:empty) { margin-top: 13px; }
+dialog { text-align: left; }
+.scroll p + p { margin-top: 14px; }
+#share-row { display: flex; align-items: center; gap: 12px; background: #fff3d6; padding: 12px; border-radius: 10px; margin: 16px 0; }
+input[type=checkbox] { width: 21px; height: 21px; flex-shrink:0; accent-color: var(--ink); }
+#download { margin: 18px 0 6px; max-width: none; }
+#totals { grid-template-columns: repeat(3,1fr); gap: 7px; }
+#totals div { padding: 10px; }
+#totals dd { font-size: 1.4rem; }
+#voice-tools { background: #f8f6f1; padding: 13px; border-radius: 13px; margin: 0 auto 20px; }
+#voice { min-width: 0; flex: 1; }
+#voice-tools small { display: block; margin-top: 8px; color: #635d55; }
+#play, #record { background: #ffdc76; min-height: 54px; padding: 3px 25px; margin: 16px 0 2px; }
+#activity button.speaking { background: #97e6ce; }
+#play .icon { width:26px; height:26px; }
+#record { background: #ffa690; }
+#record.live { color: white; background: #ac3520; }
+#task audio { display: block; margin: 18px auto; max-width:100%; }
+#task .record-label { display: block; color: var(--muted); margin: 6px auto; }
+.practice { display: flex; gap: 7px; margin: 6px 0 20px; }
+.practice button { min-height: 47px; flex:1; padding: 8px 4px; border: 1.5px solid var(--line); border-radius: 11px; }
+.buttons { flex-wrap: wrap; margin: 16px 0; }
+.buttons button { min-width: 80px; min-height: 53px; }
+.buttons .big { font-size: 1.65rem; }
+.buttons .good { background: #a7eaca; opacity: 1; }
+.buttons .bad { background: #ffaf98; opacity: 1; }
+#task .feedback { font-weight: 600; margin-block: 15px; }
+.clip-row { flex: 1; flex-direction: column; }
+.clip-row button { width: 100%; }
+#activity .done { margin: 38px auto; }
+.done button { margin-top: 24px; }
+@media (max-width: 670px) {
+  .topbar { height: 63px; }
+  nav { gap: 13px; }
+  nav button { font-size:.91rem; }
+  .brand { font-size: 1.2rem; }
+  .brand img { width:32px; margin-right:4px; }
+  .headline { min-height: 117px; }
+  .headline h1 { font-size: clamp(1.4rem,6vw,1.95rem); }
+  .headline p { font-size:.92rem; margin-top: 7px; }
+  .headline img { width:32%; margin: 10px 1% -1.45% 4px; }
+  .tabs button { min-height:52px; font-size: .96rem; gap: 4px; }
+  .tabs b,.tabs .icon { display: none; }
+  #activity { padding: 14px 15px 18px; }
+  #track { gap: 8px; margin-bottom: 15px; font-size:.84rem; }
+  #task h2 { font-size: 1.17rem; }
+  #task p { font-size: .94rem; }
+  .pair { margin-block:18px; }
+  .glyph { width:90px; font-size: 3.3rem; line-height:84px; padding-bottom:6px; }
+  .options { gap: 7px; }
+  .options label { font-size: .93rem; padding: 11px 9px; flex: 1 0 auto; }
+  .answers label { min-width: 38%; }
+  .buttons { gap:7px; }
+  .buttons button { min-width: 0; padding-inline: 12px; }
+  .clip-row button { padding-inline:2px; font-size: .91rem; }
+  #actions { gap: 15px; }
+  #actions button { font-size:.94rem; white-space:nowrap; }
+  .primary { max-width: 172px; padding-inline:12px; gap:7px; }
+  #voice-tools .flex { gap:8px; }
+  #test-voice { padding-inline: 10px; }
+  .practice button { font-size:.91rem; }
+  #totals { font-size:.84rem; }
+  #totals dd { font-size: 1.15rem; }
+}
+@media (max-width: 405px) {
+  #export .icon, #save .icon { display: none; }
+  .brand img { width: 29px; }
+  .brand { font-size: 1.1rem; }
+  .tabs button { font-size: .85rem; }
+  #actions { gap: 10px; }
+  .primary { max-width: 142px; }
+  #totals div { padding: 8px 5px; }
+}

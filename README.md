@@ -14,6 +14,16 @@ Keep GitHub Pages set to **Deploy from a branch → gh-pages → / (root)** for 
 
 [GitHub Actions](https://github.com/iangow/hangeul-soy/actions) shows the publish job followed by the Pages build and deployment. To retry a deployment, run **Publish quiz** manually on `master`.
 
+## Sound review pilot
+
+The public `review/` page opens in Korean with an English switch. The main quiz is unchanged. Compare asks a speaker to judge 43 candidate pairs in their own speech. Listen presents both members of each pair in separate trials, with the intended syllable hidden. A speaker can flag ambiguous prompts and suggest other pairs. Learner difficulty still needs testing with learners.
+
+Listen and Try quiz need a Korean speech synthesis voice. Voices marked online may send the prompted syllable to a speech provider. Compare and optional microphone recording work independently. A secure connection or localhost is needed for recording.
+
+Responses and saved takes stay in the same browser. Choose **Export → Download ZIP** to share even a partial review. Recordings are excluded by default. Keep shared files private and obtain separate permission before publishing anyone's voice. The archive contains a guide, CSV tables, JSON and any included clips. Use the latest export per review ID. ZIP creation uses a local copy of [fflate 0.8.4](docs/review/lib/fflate-LICENSE.txt).
+
+Before retiring the pilot, give reviewers time to export. Removing `docs/review/` and its tests on `master` takes down the review page on the next deployment.
+
 ## Publish a separate copy on GitHub Pages
 
 The workflow above runs only in `iangow/hangeul-soy`. To host your own copy, you can publish directly from `docs/`.
