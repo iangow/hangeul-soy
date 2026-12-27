@@ -8,9 +8,9 @@ The entire website lives in [docs](docs/). It uses HTML, CSS, native JavaScript 
 
 [Play Hangeul.soy](https://iangow.github.io/hangeul-soy/)
 
-Push changes to `master` in `iangow/hangeul-soy`. The [Publish quiz workflow](.github/workflows/pages.yml) publishes the contents of `docs/` at the root of `gh-pages` and requests a GitHub Pages build. Edit the files in `docs/` on `master`. The workflow replaces the published files on the next update.
+Push changes to `master` in `iangow/hangeul-soy`. The [Publish quiz workflow](.github/workflows/pages.yml) publishes the contents of `docs/` at the root of `gh-pages` and checks that GitHub Pages starts a build. Edit the files in `docs/` on `master`. The workflow replaces the published files on the next update.
 
-Keep GitHub Pages set to **Deploy from a branch → gh-pages → / (root)** for this repository. The workflow uses GitHub’s built-in token. It requests the Pages build explicitly because pushes made with that token do not start Pages builds on their own.
+Keep GitHub Pages set to **Deploy from a branch → gh-pages → / (root)** for this repository. The workflow uses GitHub’s built-in token. If GitHub has not queued a build for the published commit, the workflow requests one.
 
 [GitHub Actions](https://github.com/iangow/hangeul-soy/actions) shows the publish job followed by the Pages build and deployment. To retry a deployment, run **Publish quiz** manually on `master`.
 
