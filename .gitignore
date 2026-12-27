@@ -4,3 +4,10 @@ node_modules/
 .idea/
 .env
 __pycache__/
+
+# Organizer data and links containing private decryption keys
+invite-*.txt
+Listening-review.*
+Organizer.html
+key.csv
+ratings-*.zip

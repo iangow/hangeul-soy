@@ -156,3 +156,7 @@ input[type=checkbox] { width: 21px; height: 21px; flex-shrink:0; accent-color: v
 #saved-count { font-weight:600; }
 #length { width:100%; }
 #task .trial-note summary { padding-top: 10px; }
+#invitation { padding: 20px 0; line-height: 1.65; }
+#retry, #send-results { margin-top: 16px; }
+#send-results { max-width: none; }
+#download.outlined { width: 100%; margin-top: 10px; }

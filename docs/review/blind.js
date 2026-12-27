@@ -1,4 +1,4 @@
-import {readPack,sessionOrder} from './blind-set.js';
+import {readPack,sessionOrder,openInvitation} from './blind-set.js?v=2';
 // The review set has only randomly assigned IDs, unordered choices and PCM.
 // The answer key, source labels and originals never enter the reviewer app.
 const $ = selector => document.querySelector(selector);
@@ -29,16 +29,19 @@ function save() {
     tr('저장 공간이 제한되어 있습니다. 창을 닫기 전에 내보내세요.','Storage is limited. Export before closing this window.');
 }
 
-async function start(bytes) {
+async function start(bytes, originalSetId) {
   const {archive,trials}=readPack(bytes,window.fflate);
   const digest=await crypto.subtle.digest('SHA-256',bytes);
-  const setId=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
+  const packId=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,'0')).join('');
+  // Keep progress specific to the ten clips while preserving the private key join.
+  const setId=originalSetId || packId;
   files=archive;
   inventory=trials;
-  key='hangeul.blind.v1.'+setId;
+  key='hangeul.blind.v1.'+packId;
   try { data=JSON.parse(localStorage.getItem(key)); } catch { persistent=false; }
   if (!data || data.setId!==setId) data=fresh(setId);
   if ($('#loader')) $('#loader').hidden=true;
+  if ($('#invitation')) $('#invitation').hidden=true;
   $('#session').hidden=$('#export').hidden=$('#erase').hidden=false;
   save();
   render(count()===data.order.length);
@@ -250,15 +253,33 @@ $('#export').onclick=()=>{
   $('#accent').value=data.accent;
   $('#general').value=data.general;
   $('#export-status').textContent=pending?tr('저장 전인 응답은 포함되지 않습니다.','The current unsaved response is excluded.'):'';
+  const share=$('#send-results');
+  share.hidden=true;
+  try {
+    share.hidden=!navigator.share || !navigator.canShare?.({files:[ratingsFile()]});
+  } catch { /* The ZIP download remains available. */ }
+  $('#download').className=share.hidden?'primary':'outlined';
   $('#results').showModal();
   updateTimer();
 };
 for (const el of [$('#accent'),$('#general'),$('#length')]) el.oninput=()=>{data[el.id]=el.value;save();};
+function ratingsFile() {
+  return new File([results()],'ratings-'+data.reviewId.slice(0,8)+'.zip',{type:'application/zip'});
+}
+$('#send-results').onclick=async()=>{
+  try {
+    await navigator.share({files:[ratingsFile()]});
+  } catch (error) {
+    if (error.name!=='AbortError') $('#export-status').textContent=tr(
+      '공유할 수 없습니다. ZIP 파일을 내려받아 보내 주세요.','Sharing is unavailable. Download and send the ZIP instead.');
+  }
+};
 $('#download').onclick=()=>{
   try {
     const link=document.createElement('a');
-    link.download='ratings-'+data.reviewId.slice(0,8)+'.zip';
-    link.href=URL.createObjectURL(new Blob([results()],{type:'application/zip'}));
+    const file=ratingsFile();
+    link.download=file.name;
+    link.href=URL.createObjectURL(file);
     document.body.append(link);
     link.click();
     link.remove();
@@ -275,9 +296,27 @@ function failed() {
 if ($('#pack')) {
   const bytes=Uint8Array.from(atob($('#pack').textContent),c=>c.charCodeAt(0));
   start(bytes).catch(failed);
+} else if (new URLSearchParams(location.search).has('test')) {
+  const id=new URLSearchParams(location.search).get('test');
+  async function join() {
+    $('#invitation').hidden=false;
+    $('#loading').hidden=false;
+    $('#load-error').hidden=true;
+    try {
+      const {setId,pack}=await openInvitation(id,location.hash.slice(1));
+      await start(pack,setId);
+    } catch {
+      $('#loading').hidden=true;
+      $('#load-error').hidden=false;
+    }
+  }
+  $('#retry').onclick=join;
+  window.addEventListener('hashchange',()=>location.reload());
+  join();
 } else if (['#record','#practice'].includes(location.hash)) {
   location.replace('./studio.html'+location.hash);
 } else {
+  $('#loader').hidden=false;
   $('#choose').onclick=()=>$('#file').click();
   $('#file').onchange=async()=>{
     const file=$('#file').files[0];

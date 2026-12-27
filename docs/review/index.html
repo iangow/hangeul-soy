@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcf9f1">
+  <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex,nofollow">
   <title>Hangeul.soy · 한국어 소리 검토 · Sound review</title>
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="./review.css">
   <script defer src="./lib/fflate.js"></script>
-  <script type="module" src="./blind.js"></script>
+  <script type="module" src="./blind.js?v=2"></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -33,7 +34,14 @@
     <div class="panel workspace">
       <div id="activity">
         <!-- online -->
-        <section id="loader">
+        <section id="invitation" hidden>
+          <p id="loading" role="status" data-en="Loading your listening test…">듣기 평가를 준비하고 있습니다…</p>
+          <div id="load-error" hidden>
+            <p role="alert" data-en="Could not open this test. Check your connection and open the full link you received, including the part after #.">평가를 열 수 없습니다. 인터넷 연결을 확인하고 # 뒤의 내용까지 포함된 전체 링크를 열어 주세요.</p>
+            <button id="retry" class="primary" data-en="Try again">다시 시도</button>
+          </div>
+        </section>
+        <section id="loader" hidden>
           <h2 data-en="Open your listening set">듣기 자료 열기</h2>
           <p data-en="Choose the ZIP file you received. Leave it zipped. Audio stays on this device.">받으신 ZIP 파일을 압축을 풀지 않고 선택해 주세요. 음성은 기기에만 남습니다.</p>
           <input type="file" id="file" accept=".zip,application/zip" hidden>
@@ -91,7 +99,8 @@
       </label>
       <label class="field"><span data-en="Accent or region (optional)">주로 사용하는 지역 말투 (선택)</span><input id="accent" maxlength="90"></label>
       <label class="field"><span data-en="General comments (optional)">전체 의견 (선택)</span><textarea id="general" rows="2" maxlength="1500"></textarea></label>
-      <p data-en="Send the downloaded ZIP to the person who invited you. Includes saved responses, comments, replay counts and time spent. Audio is excluded.">내려받은 ZIP 파일을 초대한 분께 직접 보내 주세요. 저장한 응답과 의견, 재생 횟수, 소요 시간이 포함됩니다. 음성은 제외됩니다.</p>
+      <p data-en="Send the results to the person who invited you. They include saved responses, comments, play counts and time spent. Audio is excluded.">초대한 분께 결과를 보내 주세요. 저장한 응답과 의견, 재생 횟수, 소요 시간이 포함됩니다. 음성은 제외됩니다.</p>
+      <button class="primary" hidden id="send-results" data-en="Share results">결과 공유</button>
       <button class="primary" id="download"><svg class="icon"><use href="#download-icon"/></svg><strong data-en="Download ZIP">ZIP 내려받기</strong></button>
       <p id="export-status" role="status"></p>
     </div>

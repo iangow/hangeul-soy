@@ -16,11 +16,11 @@ Keep GitHub Pages set to **Deploy from a branch → gh-pages → / (root)** for 
 
 ## Sound review pilot
 
-[Listen](https://iangow.github.io/hangeul-soy/review/) opens a private review ZIP on the listener’s device. The page uses only the supplied PCM clips. It never substitutes a device voice or sends a file to a server. Each listener hears up to ten clips in a random order. With two sources, they hear the same five targets from both sources with the same competing choices. The intended answers and source labels stay with the organizer.
+A full invitation link opens a ten-clip test directly. The plain [Listen](https://iangow.github.io/hangeul-soy/review/) page also supports opening a private review ZIP on the listener’s device. The page uses only the supplied PCM clips. It never substitutes a device voice or sends a file to a server. Each listener hears up to ten clips in a random order. With two sources, they hear the same five targets from both sources with the same competing choices. The intended answers and source labels stay with the organizer.
 
 Rate what you heard, how suitable the pronunciation is for practice, and how natural the voice sounds. An optional question asks how you pronounce the pair yourself. It is saved once per pair, independently of your identification of the audio. You can change that answer when the pair reappears. Unsure is an explicit response. Skipped pairs have no entry.
 
-Choose **Export → Download ZIP** at any point. This includes responses, comments, play counts, foreground time from playback to save, and an optional session-length rating. The review ZIP contains no audio. Reopen the same input file in the same browser to resume. For a second participant use a separate browser profile or clear the review after exporting.
+Choose **Export → Share results** on devices that support sharing ZIP files, or **Export → Download ZIP** at any point. The results ZIP includes responses, comments, play counts, foreground time from playback to save, and an optional session-length rating. It contains no audio. Reopen the same invitation or input file in the same browser to resume. For a second participant use a separate browser profile or clear the review after exporting.
 
 ### Preparing a set
 
@@ -30,7 +30,21 @@ Give each source its own private folder with one already prepared 48 kHz mono 16
 python3 tools/prepare_review.py ../private-output source1=../takes-a source2=../takes-b
 ```
 
-The organizer keeps `key.csv`. Join it with returned `listening.csv` on `set_id` and `clip_id`. The WAV hash identifies the exact take. The packager creates a new set ID each time, so preserve the matching key. For private, authorized review share **only** the generated `Listening-review.zip` with the Listen link or the self-contained `Listening-review.html`. Treat both as copies of the audio. Labels are hidden, but a familiar voice may be recognizable. Keep review data, audio and keys outside the repository. Obtain separate permission before publishing anyone’s voice.
+The organizer keeps `key.csv`. Join it with returned `listening.csv` on `set_id` and `clip_id`. The WAV hash identifies the exact take. The packager creates a new set ID each time, so preserve the matching key. For offline review, the generated `Listening-review.zip` works with the Listen page and the self-contained `Listening-review.html` opens on its own. Both contain the full audio set. Share them only with authorized reviewers. Labels are hidden, but a familiar voice may be recognizable.
+
+### Sending a single test link
+
+For a two-voice set, install the Python `cryptography` package and run the following from the project root.
+
+```sh
+python3 tools/create_invitation.py ../private-output/Listening-review.zip
+```
+
+This selects five different syllable pairs and both voices for each target. The script writes one AES-256-GCM encrypted file in `docs/review/invitations/` and saves the full link in an `invite-*.txt` file beside the private ZIP. Only the encrypted `.bin` file goes into Git. After deployment, send the full link privately. Other hosts can use `--url` with the HTTPS address of their review directory.
+
+The key follows `#` in the link. The browser uses it locally, and anyone with the full link can play or copy those ten clips. Each listener hears the same clips in randomized order. Results still match the original `key.csv`. Removing the encrypted file from the site stops new loads after deployment, but Git history and copies already shared can persist. Links have no automatic expiry.
+
+Keep original recordings, unencrypted audio, answers, links, keys and participant data outside the repository. The MIT license covers the software. Review recordings are separate and are provided for authorized listening tests only. Obtain permission from each speaker before distributing their voice for any other use.
 
 ### Additional recordings
 

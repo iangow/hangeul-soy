@@ -93,9 +93,12 @@ def standalone(package):
     html = html.replace('href="../"', 'href="#"')
     embedded = base64.b64encode(package.read_bytes()).decode()
     html = html.replace('<script defer src="./lib/fflate.js"></script>', '<script>'+read('review/lib/fflate.js')+'</script>')
-    logic = read('review/blind-set.js').replace('export function ', 'function ')
+    logic = re.sub(r'^export ', '', read('review/blind-set.js'), flags=re.M)
     app = logic + '\n' + read('review/blind.js').split('\n',1)[1]
-    html = html.replace('<script type="module" src="./blind.js"></script>',
+    script = re.search(r'<script type="module" src="\./blind\.js(?:\?[^"]*)?"></script>', html)
+    if not script:
+        raise ValueError('Missing review script in template')
+    html = html.replace(script.group(),
         '<script id="pack" type="application/octet-stream">'+embedded+'</script>\n<script type="module">'+app+'</script>')
     notices = '\n'.join(read(f) for f in ['LICENSE.txt','fonts/outfit-license.txt','fonts/noto-sans-kr-license.txt','review/lib/fflate-LICENSE.txt'])
     html = html.replace('</html>', '<!--\n'+notices+'-->\n</html>')
