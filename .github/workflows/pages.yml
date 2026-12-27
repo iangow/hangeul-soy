@@ -1,0 +1,42 @@
+name: Publish quiz
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: publish-quiz
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  publish:
+    if: github.repository == 'iangow/hangeul-soy' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: master
+
+      - name: Publish the docs directory to gh-pages
+        run: |
+          test -s docs/index.html
+          git fetch --depth=1 origin refs/heads/gh-pages
+          tree=$(git rev-parse HEAD:docs)
+          if [ "$tree" != "$(git rev-parse 'FETCH_HEAD^{tree}')" ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            release=$(git commit-tree "$tree" -p FETCH_HEAD -m "Publish $(git rev-parse --short HEAD) from master")
+            git push origin "$release:refs/heads/gh-pages"
+          fi
+
+      # Pushes made with GITHUB_TOKEN do not trigger Pages builds automatically.
+      - name: Request a GitHub Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
