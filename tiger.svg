@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 186" fill="none">
+  <clipPath id="trim"><path d="M0 0H376V168H0Z"/></clipPath>
+  <g clip-path="url(#trim)" stroke="#29251f" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8">
+    <!-- Tail -->
+    <path d="M254 186c53 5 94-25 84-72-3-15-18-21-27-11-8 9 2 22 0 32-3 18-24 23-55 18Z" fill="#ffac3c"/>
+    <g fill="#29251f" stroke="none">
+      <path d="M309 116c-3-17 18-25 26-9-6 0-17 3-26 9Z"/>
+      <path d="M311 128q10-7 22-3-15 3-21 12Zm26 15q-8-6-16-5 9 6 12 13Z"/>
+    </g>
+    <!-- Body and ears -->
+    <path fill="#ffab36" d="M136 188c-1-37 13-66 47-73l62 1c23 7 36 26 41 72Z"/>
+    <path d="M171 179q5-35 39-34 34 0 38 34" fill="#fff9e9" stroke="none"/>
+    <g transform="rotate(5 208 91)">
+      <path fill="#ffad39" d="M137 63c-27-6-28-41-3-50 18-6 36 4 38 22m74 2c8-24 37-26 48-9 12 18-2 41-20 39"/>
+      <path fill="#ff8b73" stroke-width="3" d="M138 48c-13-6-9-23 2-23 9-1 15 7 15 12Zm121-3c1-14 18-19 23-7 3 7-2 15-11 16Z"/>
+      <!-- Face -->
+      <path fill="#ffad39" d="M125 83c3-36 39-60 83-60 44 0 77 22 82 60 16 32-18 66-82 66-65 0-98-34-83-66Z"/>
+      <path fill="#fff9e9" stroke="none" d="M125 104c0-9 8-19 19-19 13-1 25 12 46 5 14-6 23-6 39 0 19 7 32-6 45-5 10 0 17 9 17 19 0 21-32 43-83 43-53 0-82-20-83-43Z"/>
+      <g fill="#29251f" stroke="none">
+        <path d="M198 24q3 31 10 31t10-31m-46 4q8 25 14 23t2-27m40 1q-4 25 2 26t14-22"/>
+        <path d="M129 69q26 9 22 14-4 4-26-1m-2 10q26 2 24 7-1 4-24 7m164-37q-26 9-22 14 4 4 26-1m2 10q-26 2-24 7 1 4 24 7"/>
+        <ellipse cx="173" cy="84" rx="6.4" ry="8"/>
+        <ellipse cx="244" cy="84" rx="6.4" ry="8"/>
+        <path d="M201 91c0-5 15-5 15 0 0 3-5 7-8 7-3 0-7-4-7-7Z"/>
+        <ellipse cx="166" cy="101" rx="11.5" ry="6" fill="#ff9481"/>
+        <ellipse cx="251" cy="101" rx="11.5" ry="6" fill="#ff9481"/>
+      </g>
+      <path d="M193 106c1 28 29 28 31-1l-16-3Z" fill="#ff8067" stroke-width="3.3"/>
+      <path d="M186 100c0 11 18 11 22-1 4 12 23 12 23 1" stroke-width="3.5" fill="#fff9e9"/>
+      <path d="M208 96v3"/>
+    </g>
+    <!-- Waving paw -->
+    <path d="M142 174c-16-2-40-14-53-33-7-8-8-15-3-19-10-19 6-25 12-18-4-15 14-17 18-5 4-7 16-5 16 5l-1 14c11-9 19 5 13 16l-3 6 13 6" fill="#ffad39"/>
+    <path stroke="none" fill="#29251f" d="M106 157q15-14 16-8t-9 14m14 6q9-16 12-12 3 3-5 15"/>
+    <g fill="#f9836d" stroke="none">
+      <ellipse cx="95" cy="116" rx="4.7" ry="6.3" transform="rotate(-24 95 116)"/>
+      <ellipse cx="110" cy="109" rx="4.7" ry="6.3" transform="rotate(-12 110 109)"/>
+      <ellipse cx="123" cy="111" rx="4.3" ry="6"/>
+      <path d="M104 128c0-12 17-13 20-1 12 6 2 14-5 12-8 0-21 8-19-5q0-4 4-6"/>
+    </g>
+    <path d="M68 139q-9-5-11-14m22 27q-10-1-16-6" stroke-width="3.4"/>
+  </g>
+  <g stroke="#29251f" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8">
+    <!-- Second paw resting on the panel -->
+    <path d="M230 169c-2-20 9-31 28-30 17 0 28 14 26 30-1 12-11 13-17 9-3 6-16 6-19 1-8 5-17-1-18-10Z" fill="#ffba55"/>
+    <path d="M248 178q-2-5-1-11m20 11q2-6 0-11" stroke-width="3"/>
+    <!-- Sparkles -->
+    <path fill="#ffd253" stroke-width="2.5" d="M325 27q1 15 14 18-12 2-14 17-3-15-15-17 13-3 15-18Zm-14 49q0 8 7 10-7 1-7 10-2-8-8-10 7-2 8-10ZM28 92q2 12 12 13-10 2-12 14-2-12-12-14 10-1 12-13Z"/>
+    <path d="m354 87 6-7m-1 19 10-1" stroke-width="4" stroke="#ff674b"/>
+  </g>
+</svg>
